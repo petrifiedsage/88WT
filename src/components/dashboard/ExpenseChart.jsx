@@ -4,7 +4,7 @@ import './ExpenseChart.css';
 
 const COLORS = ['#6366f1', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6', '#0ea5e9', '#ec4899'];
 
-export default function ExpenseChart() {
+export default function ExpenseChart({ height = 300 }) {
   const { transactions } = useTransactions();
   
   // Filter for expenses only and group by category
@@ -29,16 +29,20 @@ export default function ExpenseChart() {
     );
   }
 
+  const isMobile = height < 300;
+  const innerR = isMobile ? 60 : 80;
+  const outerR = isMobile ? 85 : 110;
+
   return (
     <div className="chart-container">
-      <ResponsiveContainer width="100%" height={300}>
+      <ResponsiveContainer width="100%" height={height}>
         <PieChart>
           <Pie
             data={expenseData}
             cx="50%"
             cy="50%"
-            innerRadius={80}
-            outerRadius={110}
+            innerRadius={innerR}
+            outerRadius={outerR}
             paddingAngle={5}
             dataKey="value"
           >

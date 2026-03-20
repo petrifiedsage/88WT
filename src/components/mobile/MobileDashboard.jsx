@@ -36,18 +36,18 @@ export default function MobileDashboard() {
             </div>
             <div className="mobile-chart-view">
               <h2 className="mobile-view-title">Expense Breakdown</h2>
-              <ExpenseChart />
+              <ExpenseChart height={220} />
             </div>
           </div>
         )}
         
         {activeTab === 'history' && (
-          <div className="mobile-tab-view animate-fade-in">
-            <div className="mobile-filter-wrapper">
-              <TransactionFilter />
-            </div>
+          <div className="mobile-tab-view animate-fade-in history-view">
             <div className="mobile-list-wrapper">
               <TransactionList />
+            </div>
+            <div className="mobile-filter-wrapper">
+              <TransactionFilter />
             </div>
           </div>
         )}

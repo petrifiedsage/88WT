@@ -5,7 +5,7 @@ import './TransactionForm.css';
 
 const CATEGORIES = ['Food', 'Rent', 'Salary', 'Entertainment', 'Shopping', 'Utilities', 'Other'];
 
-export default function TransactionForm() {
+export default function TransactionForm({ onSuccess } = {}) {
   const { addTransaction, updateTransaction, editingTransaction, setEditingTransaction } = useTransactions();
 
   const [formData, setFormData] = useState({
@@ -70,6 +70,7 @@ export default function TransactionForm() {
     });
     setEditingTransaction(null);
     setError('');
+    if (onSuccess) onSuccess();
   };
 
   return (

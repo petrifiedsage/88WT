@@ -1,45 +1,130 @@
+/* ==========================================
+   MOBILE LAYOUT — Root Shell
+   ========================================== */
 .mobile-layout {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 72px); 
+  /* Subtract the header height so the whole app fits perfectly */
+  height: calc(100dvh - 72px);
+  overflow: hidden;
   position: relative;
   background: var(--bg-color);
 }
 
+/* Scrollable content area — leaves room for bottom nav */
 .mobile-content {
   flex: 1;
   overflow-y: auto;
-  padding: 1rem;
-  padding-bottom: 90px;
+  overflow-x: hidden;
+  padding: 0.75rem 0.75rem 0;
+  padding-bottom: 100px;
+  scroll-behavior: smooth;
 }
 
+/* ==========================================
+   TAB VIEWS
+   ========================================== */
 .mobile-tab-view {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  height: 100%;
+  gap: 0.75rem;
+  /* Animate on tab switch */
+  animation: fadeIn 0.25s ease-out;
+  /* Don't let any tab grow taller than the visible viewport */
+  min-height: calc(100dvh - 72px - 70px);
+}
+
+/* History is a flex column: list fills, filter sticks to bottom */
+.mobile-tab-view.history-view {
+  height: calc(100dvh - 72px - 70px);
+}
+
+/* ==========================================
+   HOME — Budget section
+   ========================================== */
+/* Remove excessive margin from the budget component when on mobile */
+.mobile-layout .budget-container {
+  margin-bottom: 0;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+}
+
+/* ==========================================
+   HOME — 3 Column Summary Cards
+   ========================================== */
+.mobile-summary-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+/* Override the desktop card layout for the compact 3-col grid */
+.mobile-summary-row .summary-card {
+  padding: 0.75rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.mobile-summary-row .card-header {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 0.2rem;
+  margin-bottom: 0;
+}
+
+.mobile-summary-row .card-header h3 {
+  font-size: 0.6rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.mobile-summary-row .icon-wrapper {
+  width: 28px;
+  height: 28px;
+}
+
+.mobile-summary-row .icon-wrapper svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mobile-summary-row .card-value {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   HOME — Donut Chart (fills remaining space)
+   ========================================== */
+.mobile-chart-view {
+  background: var(--surface-color);
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
 }
 
 .mobile-view-title {
-  font-size: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
+  flex-shrink: 0;
 }
 
-.mobile-chart-view {
-  background: var(--surface-color);
-  padding: 1.5rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
-}
-
-.mobile-filter-wrapper {
-  background: var(--surface-color);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
-  margin-bottom: 0.5rem;
-}
-
+/* ==========================================
+   HISTORY — List + Filter
+   ========================================== */
 .mobile-list-wrapper {
   flex: 1;
   display: flex;
@@ -47,10 +132,101 @@
   background: var(--surface-color);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
-  padding: 1rem;
+  padding: 0.75rem;
+  overflow-y: auto;
+  min-height: 0; /* critical for flex overflow scroll */
 }
 
-/* Bottom Navigation */
+/* Override .transaction-list max-height inside mobile — let it fill */
+.mobile-list-wrapper .transaction-list {
+  max-height: none;
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Transaction item tweaks for smaller screens */
+.mobile-list-wrapper .transaction-item {
+  padding: 0.6rem 0.75rem;
+  gap: 0.5rem;
+}
+
+.mobile-list-wrapper .transaction-title {
+  font-size: 0.875rem;
+}
+
+.mobile-list-wrapper .transaction-category {
+  font-size: 0.7rem;
+}
+
+.mobile-list-wrapper .transaction-amount {
+  font-size: 0.875rem;
+}
+
+/* Action buttons — keep them from wrapping */
+.mobile-list-wrapper .transaction-actions {
+  flex-shrink: 0;
+  gap: 0.25rem;
+}
+
+.mobile-list-wrapper .action-btn {
+  padding: 0.3rem;
+  width: 28px;
+  height: 28px;
+}
+
+/* ==========================================
+   HISTORY — Compact inline filter bar
+   ========================================== */
+.mobile-filter-wrapper {
+  background: var(--surface-color);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Force the filter bar to be a single horizontal row on mobile */
+.mobile-filter-wrapper .filter-bar {
+  flex-direction: row !important;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+}
+
+.mobile-filter-wrapper .search-input-wrapper {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mobile-filter-wrapper .search-input {
+  padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+  font-size: 0.8rem;
+  min-width: 0;
+}
+
+.mobile-filter-wrapper .filter-dropdowns {
+  flex-direction: row !important;
+  width: auto !important;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.mobile-filter-wrapper .select-wrapper {
+  width: auto !important;
+}
+
+.mobile-filter-wrapper .filter-select {
+  padding: 0.5rem 0.5rem 0.5rem 1.75rem;
+  font-size: 0.75rem;
+  width: auto;
+  min-width: 80px;
+}
+
+/* ==========================================
+   BOTTOM NAV BAR
+   ========================================== */
 .mobile-bottom-nav {
   position: fixed;
   bottom: 0;
@@ -58,114 +234,74 @@
   right: 0;
   height: 70px;
   background: var(--surface-color);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: space-around;
-  padding: 0 0.5rem;
+  padding: 0 1rem;
   z-index: 40;
-}
-
-.mobile-summary-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-}
-
-.mobile-summary-row .summary-card {
-  padding: 0.75rem 0.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.mobile-summary-row .card-header {
-  display: flex;
-  flex-direction: column-reverse;
-  align-items: center;
-  gap: 0.25rem;
-  margin-bottom: 0;
-}
-
-.mobile-summary-row .card-header h3 {
-  font-size: 0.65rem;
-  text-align: center;
-}
-
-.mobile-summary-row .icon-wrapper {
-  width: 32px;
-  height: 32px;
-}
-
-.mobile-summary-row .icon-wrapper svg {
-  width: 16px;
-  height: 16px;
-}
-
-.mobile-summary-row .card-value {
-  font-size: 0.9rem;
-  text-align: center;
 }
 
 .nav-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.2rem;
   background: transparent;
   border: none;
   color: var(--text-secondary);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 500;
   cursor: pointer;
   transition: color 0.2s ease;
-  width: 60px;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-sm);
 }
 
 .nav-item.active {
   color: var(--primary-color);
 }
 
+/* The elevated + FAB button */
 .nav-fab {
   position: relative;
-  top: -20px;
+  top: -18px;
   background: transparent;
   border: none;
   cursor: pointer;
   padding: 0;
-  margin: 0 0.5rem;
 }
 
 .fab-inner {
-  width: 56px;
-  height: 56px;
+  width: 54px;
+  height: 54px;
   background: var(--primary-color);
   color: white;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
-  border: 4px solid var(--bg-color); 
-  transition: transform 0.2s ease, background 0.2s ease;
+  box-shadow: 0 8px 20px -3px rgba(99, 102, 241, 0.5);
+  border: 4px solid var(--bg-color);
+  transition: transform 0.15s ease, background 0.2s ease;
 }
 
 .nav-fab:active .fab-inner {
-  transform: scale(0.95);
+  transform: scale(0.93);
   background: var(--primary-hover);
 }
 
-/* Mobile Modal */
+/* ==========================================
+   FULL-SCREEN ADD/EDIT MODAL
+   ========================================== */
 .mobile-modal {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  top: 100vh;
+  top: 100dvh;
   background: var(--bg-color);
   z-index: 50;
   display: flex;
@@ -181,13 +317,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem;
+  padding: 1.25rem 1.5rem;
   background: var(--surface-color);
   border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
 }
 
 .mobile-modal-header h2 {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   margin: 0;
 }
 
@@ -195,24 +332,33 @@
   background: transparent;
   border: none;
   color: var(--text-secondary);
-  padding: 0.5rem;
+  padding: 0.4rem;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  border-radius: 50%;
+}
+
+.mobile-close-btn:hover {
+  background: var(--surface-color);
+  color: var(--text-primary);
 }
 
 .mobile-modal-body {
-  padding: 1.5rem;
+  padding: 1.25rem 1.5rem;
   overflow-y: auto;
   flex: 1;
 }
 
+/* ==========================================
+   ANIMATION
+   ========================================== */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.3s ease-out;
+  animation: fadeIn 0.25s ease-out;
 }
