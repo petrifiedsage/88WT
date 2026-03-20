@@ -4,13 +4,20 @@ import { Trash2, Edit2 } from 'lucide-react';
 import './TransactionList.css';
 
 export default function TransactionList() {
-  const { transactions, deleteTransaction, setEditingTransaction } = useTransactions();
+  const { transactions, deleteTransaction, setEditingTransaction, seedTransactions } = useTransactions();
 
   if (transactions.length === 0) {
     return (
       <div className="empty-state">
         <div className="empty-icon">📝</div>
-        <p>Get started by adding your first transaction</p>
+        <p style={{ marginBottom: '1rem' }}>Get started by adding your first transaction</p>
+        <button 
+          onClick={seedTransactions}
+          className="submit-btn" 
+          style={{ padding: '0.6rem 1.2rem', width: 'auto' }}
+        >
+          Load Sample Data
+        </button>
       </div>
     );
   }

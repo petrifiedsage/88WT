@@ -2,15 +2,15 @@
 
 :root {
   --bg-color: #f8fafc;
-  --surface-color: rgba(255, 255, 255, 0.85);
+  --surface-color: rgba(255, 255, 255, 0.75);
   --text-primary: #0f172a;
   --text-secondary: #64748b;
   --border-color: rgba(226, 232, 240, 0.8);
   
-  --primary-color: #6366f1; /* Indigo */
+  --primary-color: #6366f1; /* Premium Indigo */
   --primary-hover: #4f46e5;
   --income-color: #10b981; /* Emerald */
-  --expense-color: #ef4444; /* Red */
+  --expense-color: #f43f5e; /* Rose */
   
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -22,14 +22,16 @@
 }
 
 [data-theme='dark'] {
-  --bg-color: #0f172a;
-  --surface-color: rgba(30, 41, 59, 0.75);
+  --bg-color: #0b1120; /* Deep midnight blue */
+  --surface-color: rgba(30, 41, 59, 0.65); /* Translucent slate */
   --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --border-color: rgba(51, 65, 85, 0.8);
+  --text-secondary: #94a3b8;
+  --border-color: rgba(51, 65, 85, 0.5);
   
-  --primary-color: #818cf8;
+  --primary-color: #818cf8; /* Soft Indigo */
   --primary-hover: #6366f1;
+  --income-color: #34d399; /* Vibrant neon emerald */
+  --expense-color: #fb7185; /* Vibrant neon rose */
 }
 
 * {

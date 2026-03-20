@@ -14,27 +14,23 @@ export default function Dashboard() {
 
       {/* Bottom Layout */}
       <div className="dashboard-grid">
-        <div className="dashboard-column-left">
-          {/* Chart */}
-          <section className="glass-panel padding-box">
-            <h2>Expense Breakdown</h2>
-            <ExpenseChart />
-          </section>
-        </div>
+        {/* Chart */}
+        <section className="glass-panel padding-box">
+          <h2>Expense Breakdown</h2>
+          <ExpenseChart />
+        </section>
 
-        <div className="dashboard-column-right">
-          {/* Transaction Form */}
-          <section className="glass-panel padding-box">
-            <h2>Add Transaction</h2>
-            <TransactionForm />
-          </section>
+        {/* Transaction Form */}
+        <section className="glass-panel padding-box">
+          <h2>Add Transaction</h2>
+          <TransactionForm />
+        </section>
 
-          {/* Transaction List */}
-          <section className="glass-panel padding-box">
-            <h2>Recent Transactions</h2>
-            <TransactionList />
-          </section>
-        </div>
+        {/* Transaction List */}
+        <section className="glass-panel padding-box full-width">
+          <h2>Recent Transactions</h2>
+          <TransactionList />
+        </section>
       </div>
     </main>
   );

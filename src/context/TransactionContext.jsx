@@ -22,7 +22,7 @@ export function TransactionProvider({ children }) {
     }
     return [];
   });
-  
+
   const [darkMode, setDarkMode] = useState(() => {
     const saved = localStorage.getItem('wealth_theme');
     if (saved) return saved === 'dark';
@@ -34,7 +34,7 @@ export function TransactionProvider({ children }) {
   useEffect(() => {
     localStorage.setItem('wealth_transactions', JSON.stringify(transactions));
   }, [transactions]);
-  
+
   useEffect(() => {
     localStorage.setItem('wealth_theme', darkMode ? 'dark' : 'light');
     if (darkMode) {
@@ -64,8 +64,54 @@ export function TransactionProvider({ children }) {
       setEditingTransaction(null);
     }
   };
-  
+
   const toggleTheme = () => setDarkMode(!darkMode);
+
+  const seedTransactions = () => {
+    const defaultData = [
+      {
+        id: crypto.randomUUID(),
+        title: "Software Engineering Salary",
+        amount: "5200.00",
+        category: "Salary",
+        type: "income",
+        date: new Date(Date.now() - 86400000 * 5).toISOString()
+      },
+      {
+        id: crypto.randomUUID(),
+        title: "Monthly Rent",
+        amount: "1850.00",
+        category: "Rent",
+        type: "expense",
+        date: new Date(Date.now() - 86400000 * 3).toISOString()
+      },
+      {
+        id: crypto.randomUUID(),
+        title: "Whole Foods Groceries",
+        amount: "145.20",
+        category: "Food",
+        type: "expense",
+        date: new Date(Date.now() - 86400000 * 1).toISOString()
+      },
+      {
+        id: crypto.randomUUID(),
+        title: "Netflix Subscription",
+        amount: "15.99",
+        category: "Entertainment",
+        type: "expense",
+        date: new Date().toISOString()
+      },
+      {
+        id: crypto.randomUUID(),
+        title: "Uber Ride",
+        amount: "24.50",
+        category: "Other",
+        type: "expense",
+        date: new Date().toISOString()
+      }
+    ];
+    setTransactions(defaultData);
+  };
 
   return (
     <TransactionContext.Provider value={{
@@ -76,7 +122,8 @@ export function TransactionProvider({ children }) {
       editingTransaction,
       setEditingTransaction,
       darkMode,
-      toggleTheme
+      toggleTheme,
+      seedTransactions
     }}>
       {children}
     </TransactionContext.Provider>

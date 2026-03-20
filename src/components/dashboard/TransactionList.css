@@ -94,16 +94,36 @@
   color: var(--expense-color);
 }
 
-.delete-btn {
+.t-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-btn {
   color: var(--text-secondary);
-  padding: 0.5rem;
+  background: var(--surface-color);
+  border: 1px solid transparent;
+  padding: 0.4rem;
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.delete-btn:hover {
+.action-btn:hover {
+  transform: scale(1.1) translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.action-btn.edit:hover {
+  color: var(--primary-color);
+  border-color: rgba(99, 102, 241, 0.3);
+  background: rgba(99, 102, 241, 0.1);
+}
+
+.action-btn.delete:hover {
   color: var(--expense-color);
+  border-color: rgba(239, 68, 68, 0.3);
   background: rgba(239, 68, 68, 0.1);
 }

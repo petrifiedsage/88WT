@@ -24,32 +24,22 @@
 
 @media (min-width: 992px) {
   .dashboard-grid {
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: 1fr 1fr;
   }
-}
-
-.dashboard-column-left,
-.dashboard-column-right {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+  
+  .full-width {
+    grid-column: 1 / -1;
+  }
 }
 
 .padding-box {
   padding: 1.5rem;
+  height: 100%;
 }
 
 .card {
   padding: 1.5rem;
   min-height: 120px;
-}
-
-.placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-secondary);
-  border: 1px dashed var(--border-color); /* for visualizing placeholders before filling */
 }
 
 h2 {
