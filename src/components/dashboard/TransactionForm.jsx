@@ -7,14 +7,14 @@ const CATEGORIES = ['Food', 'Rent', 'Salary', 'Entertainment', 'Shopping', 'Util
 
 export default function TransactionForm() {
   const { addTransaction, updateTransaction, editingTransaction, setEditingTransaction } = useTransactions();
-  
+
   const [formData, setFormData] = useState({
     title: '',
     amount: '',
     category: CATEGORIES[0],
     type: 'expense'
   });
-  
+
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -75,25 +75,25 @@ export default function TransactionForm() {
   return (
     <form className="transaction-form" onSubmit={handleSubmit}>
       {error && <div className="error-message">{error}</div>}
-      
+
       <div className="form-group">
         <label>Title</label>
-        <input 
-          type="text" 
+        <input
+          type="text"
           value={formData.title}
-          onChange={(e) => setFormData({...formData, title: e.target.value})}
+          onChange={(e) => setFormData({ ...formData, title: e.target.value })}
           placeholder="e.g. Groceries"
         />
       </div>
 
       <div className="form-group">
         <label>Amount</label>
-        <input 
-          type="number" 
+        <input
+          type="number"
           step="0.01"
           min="0.01"
           value={formData.amount}
-          onChange={(e) => setFormData({...formData, amount: e.target.value})}
+          onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
           placeholder="0.00"
         />
       </div>
@@ -101,9 +101,9 @@ export default function TransactionForm() {
       <div className="form-row">
         <div className="form-group half">
           <label>Type</label>
-          <select 
+          <select
             value={formData.type}
-            onChange={(e) => setFormData({...formData, type: e.target.value})}
+            onChange={(e) => setFormData({ ...formData, type: e.target.value })}
           >
             <option value="expense">Expense</option>
             <option value="income">Income</option>
@@ -112,9 +112,9 @@ export default function TransactionForm() {
 
         <div className="form-group half">
           <label>Category</label>
-          <select 
+          <select
             value={formData.category}
-            onChange={(e) => setFormData({...formData, category: e.target.value})}
+            onChange={(e) => setFormData({ ...formData, category: e.target.value })}
           >
             {CATEGORIES.map(cat => (
               <option key={cat} value={cat}>{cat}</option>

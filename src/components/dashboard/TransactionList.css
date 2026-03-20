@@ -11,9 +11,11 @@
 .transaction-list::-webkit-scrollbar {
   width: 6px;
 }
+
 .transaction-list::-webkit-scrollbar-track {
   background: transparent;
 }
+
 .transaction-list::-webkit-scrollbar-thumb {
   background: var(--border-color);
   border-radius: 10px;

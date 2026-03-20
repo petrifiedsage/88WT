@@ -3,6 +3,7 @@
 :root {
   --bg-color: #f8fafc;
   --surface-color: rgba(255, 255, 255, 0.75);
+  --input-bg: #ffffff;
   --text-primary: #0f172a;
   --text-secondary: #64748b;
   --border-color: rgba(226, 232, 240, 0.8);
@@ -24,6 +25,7 @@
 [data-theme='dark'] {
   --bg-color: #0b1120; /* Deep midnight blue */
   --surface-color: rgba(30, 41, 59, 0.65); /* Translucent slate */
+  --input-bg: rgba(255, 255, 255, 0.05); /* Lighter contrast */
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
   --border-color: rgba(51, 65, 85, 0.5);

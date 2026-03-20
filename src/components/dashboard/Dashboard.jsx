@@ -27,7 +27,7 @@ export default function Dashboard() {
         </section>
 
         {/* Transaction Form */}
-        <section className="glass-panel padding-box">
+        <section className="glass-panel padding-box form-panel">
           <h2>Add Transaction</h2>
           <TransactionForm />
         </section>

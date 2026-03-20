@@ -29,18 +29,21 @@
 }
 
 .icon-wrapper.income {
-  background: rgba(16, 185, 129, 0.1);
+  background: rgba(52, 211, 153, 0.15);
   color: var(--income-color);
+  box-shadow: 0 0 15px rgba(52, 211, 153, 0.4);
 }
 
 .icon-wrapper.expense {
-  background: rgba(239, 68, 68, 0.1);
+  background: rgba(251, 113, 133, 0.15);
   color: var(--expense-color);
+  box-shadow: 0 0 15px rgba(251, 113, 133, 0.4);
 }
 
 .icon-wrapper.balance {
-  background: rgba(99, 102, 241, 0.1);
+  background: rgba(129, 140, 248, 0.15);
   color: var(--primary-color);
+  box-shadow: 0 0 15px rgba(129, 140, 248, 0.4);
 }
 
 .card-value {

@@ -26,7 +26,7 @@
   .dashboard-grid {
     grid-template-columns: 1fr 1fr;
   }
-  
+
   .full-width {
     grid-column: 1 / -1;
   }
@@ -35,6 +35,11 @@
 .padding-box {
   padding: 1.5rem;
   height: 100%;
+}
+
+.form-panel {
+  display: flex;
+  flex-direction: column;
 }
 
 .card {
