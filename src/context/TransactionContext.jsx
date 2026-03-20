@@ -30,10 +30,19 @@ export function TransactionProvider({ children }) {
   });
 
   const [editingTransaction, setEditingTransaction] = useState(null);
+  
+  const [monthlyBudget, setMonthlyBudget] = useState(() => {
+    const saved = localStorage.getItem('wealth_budget');
+    return saved ? parseFloat(saved) : 2000;
+  });
 
   useEffect(() => {
     localStorage.setItem('wealth_transactions', JSON.stringify(transactions));
   }, [transactions]);
+  
+  useEffect(() => {
+    localStorage.setItem('wealth_budget', monthlyBudget.toString());
+  }, [monthlyBudget]);
 
   useEffect(() => {
     localStorage.setItem('wealth_theme', darkMode ? 'dark' : 'light');
@@ -113,9 +122,25 @@ export function TransactionProvider({ children }) {
     setTransactions(defaultData);
   };
 
+  const [searchQuery, setSearchQuery] = useState('');
+  const [filterType, setFilterType] = useState('All');
+  const [filterCategory, setFilterCategory] = useState('All');
+
+  const filteredTransactions = transactions.filter(t => {
+    const matchesSearch = t.title.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesType = filterType === 'All' || t.type === filterType;
+    const matchesCategory = filterCategory === 'All' || t.category === filterCategory;
+    return matchesSearch && matchesType && matchesCategory;
+  });
+
   return (
     <TransactionContext.Provider value={{
-      transactions,
+      transactions: filteredTransactions,
+      allTransactions: transactions,
+      searchQuery, setSearchQuery,
+      filterType, setFilterType,
+      filterCategory, setFilterCategory,
+      monthlyBudget, setMonthlyBudget,
       addTransaction,
       updateTransaction,
       deleteTransaction,

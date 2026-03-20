@@ -1,12 +1,17 @@
 import { useTransactions } from '../../context/TransactionContext';
 import { calculateTotals, formatCurrency } from '../../utils/financeUtils';
 import { ArrowUpRight, ArrowDownRight, Wallet } from 'lucide-react';
+import { useAnimatedValue } from '../../hooks/useAnimatedValue';
 import './SummaryCards.css';
 
 export default function SummaryCards() {
   const { transactions } = useTransactions();
   const { income, expense } = calculateTotals(transactions);
   const balance = income - expense;
+
+  const animatedIncome = useAnimatedValue(income);
+  const animatedExpense = useAnimatedValue(expense);
+  const animatedBalance = useAnimatedValue(balance);
 
   return (
     <>
@@ -17,7 +22,7 @@ export default function SummaryCards() {
             <ArrowUpRight size={24} />
           </div>
         </div>
-        <div className="card-value">{formatCurrency(income)}</div>
+        <div className="card-value">{formatCurrency(animatedIncome)}</div>
       </div>
 
       <div className="glass-panel summary-card expense-card">
@@ -27,7 +32,7 @@ export default function SummaryCards() {
             <ArrowDownRight size={24} />
           </div>
         </div>
-        <div className="card-value">{formatCurrency(expense)}</div>
+        <div className="card-value">{formatCurrency(animatedExpense)}</div>
       </div>
 
       <div className="glass-panel summary-card balance-card">
@@ -37,7 +42,7 @@ export default function SummaryCards() {
             <Wallet size={24} />
           </div>
         </div>
-        <div className="card-value">{formatCurrency(balance)}</div>
+        <div className="card-value">{formatCurrency(animatedBalance)}</div>
       </div>
     </>
   );

@@ -1,7 +1,9 @@
 import SummaryCards from './SummaryCards';
+import TransactionFilter from './TransactionFilter';
 import TransactionForm from './TransactionForm';
 import TransactionList from './TransactionList';
 import ExpenseChart from './ExpenseChart';
+import BudgetProgress from './BudgetProgress';
 import './Dashboard.css';
 
 export default function Dashboard() {
@@ -11,6 +13,10 @@ export default function Dashboard() {
       <section className="dashboard-summary">
         <SummaryCards />
       </section>
+
+      {/* Middle: Budget & Filters */}
+      <BudgetProgress />
+      <TransactionFilter />
 
       {/* Bottom Layout */}
       <div className="dashboard-grid">
