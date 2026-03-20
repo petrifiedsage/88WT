@@ -1,0 +1,50 @@
+.summary-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 140px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.card-header h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.icon-wrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-wrapper.income {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--income-color);
+}
+
+.icon-wrapper.expense {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--expense-color);
+}
+
+.icon-wrapper.balance {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--primary-color);
+}
+
+.card-value {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
