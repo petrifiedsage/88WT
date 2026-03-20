@@ -9,11 +9,11 @@ export default function Header() {
     <header className="app-header">
       <div className="header-content">
         <h1 className="logo">
-          <span className="logo-icon">💳</span> 
+          <span className="logo-icon"><img src="/favicon.svg" alt="Logo" /></span>
           WealthTracker
         </h1>
-        <button 
-          className="theme-toggle" 
+        <button
+          className="theme-toggle"
           onClick={toggleTheme}
           aria-label="Toggle dark mode"
         >
