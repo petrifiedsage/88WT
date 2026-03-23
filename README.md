@@ -2,6 +2,8 @@
 
 A sleek, real-time personal finance manager built to deliver a premium user experience with zero server latency.
 
+🚀 **Live Deployment:** [https://88wt.vercel.app](https://88wt.vercel.app/) (Hosted on Vercel)
+
 ## Key Features
 - **Dynamic Dashboards:** See your Total Income, Expenses, and Balance compute instantly with elegant animated number counters and a scalable inner Donut Graph.
 - **Smart Budget Limiters:** Set a monthly budget goal and visually monitor health against it. Progress bars automatically shift from Indigo to Crimson when overdrawn.
