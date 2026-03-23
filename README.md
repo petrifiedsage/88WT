@@ -1,33 +1,45 @@
-# Personal Wealth Tracker
+# 88WT Personal Wealth Tracker
 
-A sleek, real-time client-side personal finance manager built focusing on pristine user experience, fast performance, and a robust frontend architecture.
+A distinctly premium, real-time client-side personal finance manager engineered for pristine user experience, ultra-fast performance, and a robust frontend architecture.
 
 ## Overview
-This application solves the need for managing personal finances through manual entry and rich data visualization.
-All data is securely saved to your browser's local storage so it persists between sessions. 
-Calculations and state management happen immediately on the frontend without server round-trips.
+This application solves the need for instantly gratifying, frictionless personal finance tracking. 
+All data is securely persisted to your browser's local storage so it remains between sessions. Calculations, search filtering, and state management happen instantly on the frontend using React Context without any server round-trips.
 
-## Core Features
-1. **Dynamic Dashboards:** See Total Income, Total Expenses, and Net Balance update live.
-2. **Transaction Form:** Robust validation prevents empty submissions or erroneous numeric formats.
-3. **Data Visualization:** A beautiful Recharts Donut chart breaks down your expenses by category.
-4. **History Log:** View, edit, and delete current transactions quickly.
-5. **Theme Engine:** Fully responsive with a custom CSS variable dark mode engine built in.
+## 🚀 Core Features & Enhancements
 
-## Tech Stack
-* **Framework:** React + Vite (Selected for lightning fast HMR and minimal scaffolding boilerplate)
-* **Styling:** Vanilla CSS (Selected to demonstrate firm mastery of modern layout techniques like CSS Grid, CSS Variables, and Glassmorphism without leaning on a utility library like Tailwind).
-* **State Management:** React Context API (Ideal for an app of this scope to manage global transactions without Redux boilerplate).
+### 1. Dynamic Financial Dashboards
+- **Animated Number Counters:** Total Income, Total Expenses, and Net Balance scale up or down smoothly using a custom-built native `requestAnimationFrame` React hook, providing an incredibly polished, native feel.
+- **Budget Tracking:** Set a monthly budget goal. The responsive, animated progress bar intelligently shifts from a cool Indigo to a high-alert Crimson Red when your expenses breach 100% of your limits.
+
+### 2. Transaction Management
+- **Slide-Over Modal:** Adding or editing a transaction gracefully slides a glassmorphic overlay over the grid layout, massively reducing cognitive overhead.
+- **Robust Validation:** Prevents empty submissions or erroneous numeric string formats effortlessly.
+
+### 3. Real-time Search & Filtering
+- A highly responsive Transaction Filter component allows users to instantly search via string match, or isolate data by Type (Income/Expense) and Category.
+- **Context-Level Subscriptions:** The filter logic executes deep inside `TransactionContext`, seamlessly and simultaneously updating the History List, Summary Cards, and Donut Chart live while you type.
+
+### 4. Dedicated Mobile Architecture
+A massive structural upgrade yielding a true native-app experience for mobile users. Instead of relying on CSS to awkwardly wrap the desktop UI, the application dynamically swaps the entire DOM to an iOS-style shell when viewed on a device narrower than 768px.
+- **Smart Native Detection:** Leverages `window.matchMedia` mapped to a custom `useMediaQuery` hook to mathematically determine the physical layout threshold.
+- **Discrete App Routing:** The mobile interface features a glassmorphic bottom navigation bar, allowing users to effortlessly thumb through independent 'Home' and 'History' workspaces without frantic scrolling.
+- **Full-Screen Bottom Sheets:** Triggering the "Add Transaction" interface launches a full-screen, visually animated bottom-sheet overlay perfectly tailored for one-handed operation.
+
+## 💻 Tech Stack
+* **Framework:** React + Vite (Selected for lightning-fast HMR and minimal scaffolding boilerplate).
+* **Styling:** Vanilla CSS (Showcasing a firm mastery of modern layout techniques like CSS Grid, CSS Variables, and Glassmorphism without leaning on a utility library like Tailwind).
+* **State Management:** React Context API (Ideal for an app of this scope to manage global transactions and filters without Redux bloat).
 * **Data Visualization:** Recharts (React-native, highly responsive SVG charting library).
-* **Icons:** `lucide-react` for premium, clean SVG icons.
+* **Branding & Icons:** Completely custom 88WT SVG vector branding & `lucide-react` for crisp layout iconography.
 
-## Setup Instructions
+## ⚙️ Setup Instructions
 1. Ensure you have Node.js installed.
 2. Clone this repository.
 3. Run `npm install` to install dependencies.
 4. Run `npm run dev` to start the local development server.
 5. Open `http://localhost:5173/` in your browser.
 
-## Trade-offs & Future Improvements
-* **Persistence Limit:** Currently, the app uses `localStorage` which is limited to 5MB. In a production setting, this should stream directly to a backend Database (e.g. Supabase or Firebase).
-* **Charts Scale:** If tracking thousands of transactions, client-side `.reduce` and `.filter` in the Render cycle will start to bottleneck. This could be improved using `useMemo` for heavy chart aggregations.
+## 📈 Trade-offs & Future Architectures
+* **Persistence Limit:** Currently, the app utilizes `localStorage` which is capped by the browser. In a production V4 setting, data logic should be separated to a Backend-as-a-Service (e.g., Supabase or Firebase) to sync across all user devices.
+* **Component Scaling:** If tracking thousands of transactions, client-side `.reduce` arrays in the main Render cycle will begin to bottleneck. This has been preemptively organized so heavy aggregations can easily be wrapped in `useMemo` hooks.
